@@ -16,6 +16,10 @@ ignore = [
     # parses front matter from the user's own configuration repository. Replace serde_yaml with a
     # maintained parser, then drop this entry.
     { id = "RUSTSEC-2024-0449", reason = "unmaintained only; parses trusted local front matter" },
+    # chrono is unmaintained, with no known vulnerability and no maintained release. It is not a
+    # direct dependency: it reaches the tree only through nuvek-core. Drop this entry when
+    # nuvek-core moves off chrono.
+    { id = "RUSTSEC-2026-0543", reason = "chrono, via nuvek-core; unmaintained only, no maintained release" },
 ]
 
 [licenses]
